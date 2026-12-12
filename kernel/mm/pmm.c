@@ -1,3 +1,4 @@
+#include "kernel/panic.h"
 #include <kernel/pmm.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -48,6 +49,18 @@ uint32_t alloc_frame(void) {
 }
 
 void free_frame(uint32_t addr) {
+  if (addr % FRAME_SIZE != 0) {
+    panic("free_frame: Adresse 0x%x ist nicht aligned\n", addr);
+  }
+
+  if (addr / FRAME_SIZE < 256) {
+    panic("free_frame: Adresse 0x%x liegt im reservierten Bereich\n", addr);
+  }
+
+  if (!frame_used(addr / FRAME_SIZE)) {
+    panic("free_frame: Double free bei 0x%x\n", addr);
+  }
+
   if (addr / FRAME_SIZE < smallest_unused_frame) {
     smallest_unused_frame = addr / FRAME_SIZE;
   }
@@ -55,6 +68,12 @@ void free_frame(uint32_t addr) {
 }
 
 void init_bitmap(multiboot_info_t *mbi) {
+  if (!(mbi->flags & (1 << 6))) {
+    panic("init_bitmap: Keine Memory Map von Multiboot\n");
+  }
+
+  bool found_free = false;
+
   for (uint32_t i = 0; i < sizeof(bitmap) / sizeof(bitmap[0]); i++) {
     bitmap[i] = 0xFFFFFFFF;
   }
@@ -80,8 +99,13 @@ void init_bitmap(multiboot_info_t *mbi) {
 
       for (uint32_t j = start_frame; j < end_frame; j++) {
         mark_free(j);
+        found_free = true;
       }
     }
+  }
+
+  if (!found_free) {
+    panic("init_bitmap: Kein freier Speicher gefunden\n");
   }
 
   // Reserve first MB

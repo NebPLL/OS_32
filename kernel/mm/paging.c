@@ -1,4 +1,5 @@
 #include "kernel/paging.h"
+#include "kernel/panic.h"
 #include "kernel/pmm.h"
 #include "kernel/printk.h"
 #include <lib/string.h>
@@ -100,8 +101,7 @@ uint32_t virt_to_phys(uint32_t virt) {
 void paging_init(void) {
   page_table = (uint32_t *)alloc_frame();
   if (page_table == 0) {
-    printk("Not enough memory for page_table.\n");
-    return;
+    panic("Not enough memory for page_table.\n");
   }
 
   for (size_t i = 0; i < 1024; i++) {
@@ -110,8 +110,7 @@ void paging_init(void) {
 
   page_directory = (uint32_t *)alloc_frame();
   if (page_directory == 0) {
-    printk("Not enough memory for page_directory.\n");
-    return;
+    panic("Not enough memory for page_directory.\n");
   }
   memset(page_directory, 0, 4096);
 
@@ -155,6 +154,5 @@ void page_fault_handler(struct registers *r) {
     printk("Access: Instruction fetch\n");
   }
 
-  for (;;)
-    __asm__ volatile("cli; hlt");
+  panic("Unhandled page fault at 0x%x\n", fault_addr);
 }

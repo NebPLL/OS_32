@@ -1,8 +1,8 @@
+#include "kernel/panic.h"
 #include <kernel/gdt.h>
 #include <kernel/idt.h>
 #include <kernel/multiboot.h>
 #include <kernel/paging.h>
-#include <kernel/paging_test.h>
 #include <kernel/pic.h>
 #include <kernel/pmm.h>
 #include <kernel/printk.h>
@@ -31,15 +31,9 @@ void kernel_main(uint32_t magic, multiboot_info_t *mbi) {
   terminal_initialize();
 
   if (magic != MULTIBOOT_BOOTLOADER_MAGIC) {
-    printk("Error: Magic number is not right. Magic Number: 0x%X, Expected: "
-           "0x%X\n",
-           magic, MULTIBOOT_BOOTLOADER_MAGIC);
-    return;
-  }
-
-  if (!(mbi->flags >> 6 & 0x1)) {
-    printk("Memory map flag not set!\n");
-    return;
+    panic("Magic number is not right. Magic Number: 0x%X, Expected: "
+          "0x%X\n",
+          magic, MULTIBOOT_BOOTLOADER_MAGIC);
   }
 
   gdt_init();
@@ -48,8 +42,6 @@ void kernel_main(uint32_t magic, multiboot_info_t *mbi) {
   __asm__ volatile("sti"); // Activated Hardware interrupts.
   init_bitmap(mbi);
   paging_init();
-
-  paging_test();
 
   for (;;)
     __asm__ volatile("hlt");
