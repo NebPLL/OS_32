@@ -1,4 +1,5 @@
 #include "kernel/panic.h"
+#include "kernel/vmm.h"
 #include <kernel/gdt.h>
 #include <kernel/idt.h>
 #include <kernel/multiboot.h>

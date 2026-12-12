@@ -9,7 +9,7 @@ void panic(const char *fmt, ...) {
 
   va_list args;
   va_start(args, fmt);
-  printk(fmt, args);
+  vprintk(fmt, args);
   va_end(args);
 
   printk("\nSystem halted.\n");

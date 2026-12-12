@@ -1,8 +1,5 @@
-
 #include <kernel/printk.h>
 #include <kernel/tty.h>
-#include <stdarg.h>
-#include <stdint.h>
 
 static void put_string(const char *data) {
   terminal_writestring(data ? data : "(null)");
@@ -56,10 +53,7 @@ static void put_pointer(void *data) {
   }
 }
 
-void printk(const char *data, ...) {
-  va_list args;
-  va_start(args, data);
-
+void vprintk(const char *data, va_list args) {
   while (*data) {
     if (*data != '%') {
       terminal_putchar(*data);
@@ -113,5 +107,11 @@ void printk(const char *data, ...) {
       terminal_putchar(code);
     }
   }
+}
+
+void printk(const char *data, ...) {
+  va_list args;
+  va_start(args, data);
+  vprintk(data, args);
   va_end(args);
 }

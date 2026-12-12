@@ -1,5 +1,6 @@
 #include "kernel/paging.h"
 #include <kernel/idt.h>
+#include <kernel/panic.h>
 #include <kernel/pic.h>
 #include <kernel/printk.h>
 
@@ -83,10 +84,10 @@ void isr_handler(struct registers *r) {
     pic_acknowledge(r->int_no);
     return;
   } else
-    printk("Unknown interrupt\n");
+    panic("Unknown interrupt %d\n", r->int_no);
   if (r->int_no == 3)
     return;
 
-  for (;;)
-    __asm__ volatile("cli; hlt");
+  panic("Unhandled exception at EIP 0x%x, error code 0x%x\n", r->eip,
+        r->err_code);
 }
