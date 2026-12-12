@@ -16,7 +16,7 @@ This is a learning project: I'm building it to understand how an operating syste
 ## Roadmap
 
 - [ ] Memory allocator (custom `malloc`)
-- [ ] Paging
+- [x] Paging
 - [ ] Shell
 - [ ] Framebuffer graphics (instead of VGA text mode)
 - [ ] Custom file system (maybe)
