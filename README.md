@@ -12,14 +12,17 @@ This is a learning project: I'm building it to understand how an operating syste
 - Interrupt Descriptor Table (IDT)
 - Handlers for the first 32 CPU exceptions
 - Keyboard input via hardware interrupt
+- Malloc & Free
+- A basic shell with 2 Commands
 
 ## Roadmap
 
 - [x] Memory allocator (custom `malloc`)
 - [x] Paging
 - [x] Shell
+- [ ] Filesystem
+- [ ] Multitasking
 - [ ] Framebuffer graphics (instead of VGA text mode)
-- [ ] Custom file system (maybe)
 - [ ] Custom bootloader (long-term goal, to replace GRUB)
 
 ## Building and Running
