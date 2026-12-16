@@ -1,4 +1,3 @@
-#include "kernel/heap.h"
 #include "kernel/io.h"
 #include "kernel/printk.h"
 #include "kernel/tty.h"
@@ -33,7 +32,6 @@ void parse_shell(char *input) {
 }
 
 void shell_exec() {
-
   for (;;) {
     printk("$ ");
 

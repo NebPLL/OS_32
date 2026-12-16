@@ -1,3 +1,4 @@
+#include "kernel/io.h"
 #include <kernel/tty.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -46,6 +47,15 @@ size_t terminal_column;
 uint8_t terminal_color;
 uint16_t *terminal_buffer = (uint16_t *)VGA_MEMORY;
 
+void update_cursor(int x, int y) {
+  uint16_t pos = y * VGA_WIDTH + x;
+
+  outb(0x3D4, 0x0F);
+  outb(0x3D5, (uint8_t)(pos & 0xFF));
+  outb(0x3D4, 0x0E);
+  outb(0x3D5, (uint8_t)((pos >> 8) & 0xFF));
+}
+
 void terminal_initialize(void) {
   terminal_row = 0;
   terminal_column = 0;
@@ -91,8 +101,13 @@ void terminal_putchar(char c) {
   if (c == '\n') {
     terminal_newline();
   } else if (c == '\b') {
-    const size_t index = terminal_row * VGA_WIDTH + --terminal_column;
-    terminal_buffer[index] = vga_entry(0, 0);
+    if (terminal_column > 0) {
+      terminal_column--;
+    } else if (terminal_row > 0) {
+      terminal_row--;
+      terminal_column = VGA_WIDTH - 1;
+    }
+    terminal_putentryat(' ', terminal_color, terminal_column, terminal_row);
   } else {
     terminal_putentryat(c, terminal_color, terminal_column, terminal_row);
 
@@ -100,6 +115,8 @@ void terminal_putchar(char c) {
       terminal_newline();
     }
   }
+
+  update_cursor(terminal_column, terminal_row);
 }
 
 void terminal_write(const char *data, size_t size) {
