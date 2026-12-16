@@ -15,9 +15,9 @@ This is a learning project: I'm building it to understand how an operating syste
 
 ## Roadmap
 
-- [ ] Memory allocator (custom `malloc`)
+- [x] Memory allocator (custom `malloc`)
 - [x] Paging
-- [ ] Shell
+- [x] Shell
 - [ ] Framebuffer graphics (instead of VGA text mode)
 - [ ] Custom file system (maybe)
 - [ ] Custom bootloader (long-term goal, to replace GRUB)
