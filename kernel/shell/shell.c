@@ -10,7 +10,7 @@
 
 #define INPUT_BUF_MAX_SIZE 512
 
-char *input_buf;
+char input_buf[INPUT_BUF_MAX_SIZE];
 int input_buf_index = 0;
 
 void parse_shell(char *input) {
@@ -21,16 +21,18 @@ void parse_shell(char *input) {
   } else if (strcmp(input, "clear") == 0) {
     clear_tty();
     return;
-  } else if (strcmp(input, "poweroff") == 0) {
-    outb(0x64, 0);
+  } else if (strcmp(input, "reboot") == 0) {
+    while (inb(0x64) & 0x2) {
+    }
     outb(0x64, 0xFE);
+  } else if (strcmp(input, "poweroff") == 0) {
+
   } else {
-    printk("Command not found!\n");
+    printk("Command not found\n");
   }
 }
 
 void shell_exec() {
-  input_buf = kmalloc(INPUT_BUF_MAX_SIZE);
 
   for (;;) {
     printk("$ ");
