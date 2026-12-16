@@ -7,6 +7,7 @@
 #include <kernel/pic.h>
 #include <kernel/pmm.h>
 #include <kernel/printk.h>
+#include <kernel/shell.h>
 #include <kernel/tty.h>
 
 #include <lib/string.h>
@@ -44,6 +45,8 @@ void kernel_main(uint32_t magic, multiboot_info_t *mbi) {
   init_bitmap(mbi);
   paging_init();
   heap_init();
+
+  shell_exec();
 
   for (;;)
     __asm__ volatile("hlt");

@@ -1,7 +1,7 @@
-#include "kernel/printk.h"
 #include <kernel/io.h>
 #include <kernel/keyboard.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 static const unsigned char keymap_normal[128] = {
@@ -70,6 +70,13 @@ static const unsigned char keymap_altgr[128] = {
 static bool shift_pressed;
 static bool altgr_pressed;
 static bool e0;
+static char pressed_key;
+
+char get_pressed_key() {
+  char tmp_key = pressed_key;
+  pressed_key = '\0';
+  return tmp_key;
+}
 
 void scancode(void) {
   uint8_t sc = inb(0x60);
@@ -104,7 +111,7 @@ void scancode(void) {
     if (c == '\0') {
       return;
     }
-    printk("%c", c);
+    pressed_key = c;
     return;
   }
 
@@ -113,7 +120,8 @@ void scancode(void) {
     if (c == '\0') {
       return;
     }
-    printk("%c", c);
+
+    pressed_key = c;
     return;
   }
 
@@ -121,5 +129,5 @@ void scancode(void) {
   if (c == '\0') {
     return;
   }
-  printk("%c", c);
+  pressed_key = c;
 }

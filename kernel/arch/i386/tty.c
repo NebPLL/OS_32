@@ -90,6 +90,9 @@ void terminal_newline(void) {
 void terminal_putchar(char c) {
   if (c == '\n') {
     terminal_newline();
+  } else if (c == '\b') {
+    const size_t index = terminal_row * VGA_WIDTH + --terminal_column;
+    terminal_buffer[index] = vga_entry(0, 0);
   } else {
     terminal_putentryat(c, terminal_color, terminal_column, terminal_row);
 
@@ -106,4 +109,13 @@ void terminal_write(const char *data, size_t size) {
 
 void terminal_writestring(const char *data) {
   terminal_write(data, strlen(data));
+}
+
+void clear_tty(void) {
+  for (size_t i = 0; i <= VGA_HEIGHT * VGA_WIDTH; i++) {
+    terminal_buffer[i] = ' ';
+  }
+
+  terminal_column = 0;
+  terminal_row = 0;
 }
