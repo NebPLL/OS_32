@@ -1,5 +1,6 @@
 #include "kernel/heap.h"
 #include "kernel/panic.h"
+#include "kernel/timer.h"
 #include <kernel/gdt.h>
 #include <kernel/idt.h>
 #include <kernel/multiboot.h>
@@ -41,6 +42,8 @@ void kernel_main(uint32_t magic, multiboot_info_t *mbi) {
   gdt_init();
   idt_init();
   pic_init();
+  setup_timer();
+
   __asm__ volatile("sti"); // Activated Hardware interrupts.
   init_bitmap(mbi);
   paging_init();

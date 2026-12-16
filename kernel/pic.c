@@ -1,3 +1,5 @@
+#include "kernel/printk.h"
+#include "kernel/timer.h"
 #include <kernel/io.h>
 #include <kernel/keyboard.h>
 #include <stdint.h>
@@ -15,6 +17,10 @@ void pic_acknowledge(unsigned int interrupt) {
   if (interrupt < PIC1_START_INTERRUPT || interrupt > PIC2_END_INTERRUPT)
     return;
 
+  if (interrupt == 32) {
+    tick_timer();
+  }
+
   if (interrupt == 33) {
     scancode();
   }
@@ -31,7 +37,7 @@ void pic_init(void) {
   outb(0x21, 0x20);
   outb(0x21, 0x04);
   outb(0x21, 0x01);
-  outb(0x21, 0xFD);
+  outb(0x21, 0xFC);
 
   outb(0xA0, 0x11);
 

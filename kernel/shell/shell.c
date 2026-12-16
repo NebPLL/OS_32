@@ -1,8 +1,10 @@
 #include "kernel/io.h"
 #include "kernel/printk.h"
+#include "kernel/timer.h"
 #include "kernel/tty.h"
 #include <kernel/keyboard.h>
 #include <kernel/shell.h>
+#include <programs/pong.h>
 
 #include <lib/string.h>
 #include <stddef.h>
@@ -24,8 +26,14 @@ void parse_shell(char *input) {
     while (inb(0x64) & 0x2) {
     }
     outb(0x64, 0xFE);
-  } else if (strcmp(input, "poweroff") == 0) {
-
+  } else if (strcmp(input, "help") == 0) {
+    printk("Available commands: \n");
+    printk("clear\n");
+    printk("reboot\n");
+  } else if (strcmp(input, "pong") == 0) {
+    disable_cursor();
+    exec_pong();
+    enable_cursor();
   } else {
     printk("Command not found\n");
   }
