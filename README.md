@@ -17,13 +17,41 @@ This is a learning project: I'm building it to understand how an operating syste
 
 ## Roadmap
 
-- [x] Memory allocator (custom `malloc`)
+## Roadmap
+
+### Done
+- [x] Physical memory manager (PMM)
+- [x] Virtual memory manager (VMM)
 - [x] Paging
+- [x] Memory allocator (custom `kmalloc`)
+- [x] IDT and exception handlers
+- [x] Timer and `sleep`
+- [x] Keyboard input
 - [x] Shell
-- [ ] Filesystem
+- [x] Pong game
+
+### Next
 - [ ] Multitasking
+  - [ ] Kernel threads and context switch (cooperative, `yield()`)
+  - [ ] Preemptive round-robin scheduler
+  - [ ] Blocking `sleep`
+  - [ ] Spinlocks and mutexes
+- [ ] Filesystem
+  - [ ] VFS layer
+  - [ ] initrd (TAR) with `ls` and `cat`
+  - [ ] ATA driver
+  - [ ] FAT32 or ext2
+
+### Later
+- [ ] User mode (ring 3)
+  - [ ] TSS and syscalls (`int 0x80`)
+  - [ ] Per-process address spaces
+  - [ ] ELF loader
+  - [ ] Shell and Pong as userspace programs
 - [ ] Framebuffer graphics (instead of VGA text mode)
-- [ ] Custom bootloader (long-term goal, to replace GRUB)
+
+### Long-term
+- [ ] Custom bootloader (to replace GRUB)
 
 ## Building and Running
 
