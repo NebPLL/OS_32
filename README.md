@@ -32,8 +32,13 @@ This is a learning project: I'm building it to understand how an operating syste
 
 ### Next
 - [ ] User mode (ring 3)
-  - [ ] TSS and syscalls (`int 0x80`)
+  - [x] TSS (GDT-Eintrag + ltr)
+  - [ ] User-Segmente (DPL 3) in der GDT
+  - [ ] User-Pages mit U/S-Bit mappen
+  - [ ] Sprung nach Ring 3 per iret (Test mit fest eingebauter Funktion)
+  - [ ] Syscalls (`int 0x80`, IDT-Eintrag mit DPL 3)
   - [ ] Per-process address spaces
+  - [ ] Eigener Kernel-Stack pro Prozess (tss_set_kernel_stack)
   - [ ] ELF loader
   - [ ] Shell and Pong as userspace programs
 - [ ] Filesystem
