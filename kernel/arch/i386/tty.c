@@ -16,8 +16,6 @@ size_t strlen(const char *str) {
   return len;
 }
 
-#define VGA_WIDTH 80
-#define VGA_HEIGHT 25
 #define VGA_MEMORY 0xB8000
 
 size_t terminal_row;
@@ -75,6 +73,11 @@ void terminal_putentryat(char c, uint8_t color, size_t x, size_t y) {
   terminal_buffer[index] = vga_entry(c, color);
 }
 
+char get_char(size_t x, size_t y) {
+  const size_t index = y * VGA_WIDTH + x;
+  return terminal_buffer[index] & 0xFF;
+}
+
 static void terminal_scroll(void) {
   for (size_t y = 1; y < VGA_HEIGHT; y++)
     for (size_t x = 0; x < VGA_WIDTH; x++)
@@ -128,10 +131,11 @@ void terminal_writestring(const char *data) {
 }
 
 void clear_tty(void) {
-  for (size_t i = 0; i <= VGA_HEIGHT * VGA_WIDTH; i++) {
-    terminal_buffer[i] = ' ';
+  for (size_t i = 0; i < VGA_HEIGHT * VGA_WIDTH; i++) {
+    terminal_buffer[i] = vga_entry(' ', terminal_color);
   }
 
   terminal_column = 0;
   terminal_row = 0;
+  update_cursor(0, 0);
 }

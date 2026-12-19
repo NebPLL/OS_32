@@ -1,5 +1,8 @@
+#include "kernel/tss.h"
 #include <kernel/gdt.h>
 #include <stdint.h>
+
+extern uint8_t stack_top[];
 
 struct gdt_entry {
   uint16_t limit_low;
@@ -16,13 +19,13 @@ struct gdt_ptr {
   uint32_t base;
 } __attribute__((packed));
 
-static struct gdt_entry gdt[5];
+static struct gdt_entry gdt[6];
 static struct gdt_ptr gdt_ptr;
 
 extern void gdt_flush(struct gdt_ptr *p);
 
-static void gdt_set_entry(int index, uint32_t base, uint32_t limit,
-                          uint8_t access, uint8_t flags) {
+void gdt_set_entry(int index, uint32_t base, uint32_t limit, uint8_t access,
+                   uint8_t flags) {
   uint16_t base_low = base & 0xFFFF;
   uint8_t base_mid = (base >> 16) & 0xFF;
   uint8_t base_high = (base >> 24) & 0xFF;
@@ -37,7 +40,6 @@ static void gdt_set_entry(int index, uint32_t base, uint32_t limit,
 void gdt_init(void) {
 
   gdt_set_entry(0, 0, 0, 0, 0);
-
   gdt_set_entry(1, 0, 0xFFFFF, 0x9A, 0xC);
   gdt_set_entry(2, 0, 0xFFFFF, 0x92, 0xC);
   gdt_set_entry(3, 0, 0xFFFFF, 0xFA, 0xC);
@@ -46,4 +48,6 @@ void gdt_init(void) {
   gdt_ptr = (struct gdt_ptr){.limit = sizeof(gdt) - 1, .base = (uint32_t)&gdt};
 
   gdt_flush(&gdt_ptr);
+
+  tss_init(0x10, (uint32_t)stack_top);
 }

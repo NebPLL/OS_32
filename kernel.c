@@ -1,14 +1,14 @@
-#include "kernel/heap.h"
-#include "kernel/panic.h"
-#include "kernel/timer.h"
 #include <kernel/gdt.h>
+#include <kernel/heap.h>
 #include <kernel/idt.h>
 #include <kernel/multiboot.h>
 #include <kernel/paging.h>
+#include <kernel/panic.h>
 #include <kernel/pic.h>
 #include <kernel/pmm.h>
 #include <kernel/printk.h>
 #include <kernel/shell.h>
+#include <kernel/timer.h>
 #include <kernel/tty.h>
 
 #include <lib/string.h>

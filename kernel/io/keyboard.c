@@ -70,7 +70,7 @@ static const unsigned char keymap_altgr[128] = {
 static bool shift_pressed;
 static bool altgr_pressed;
 static bool e0;
-static char pressed_key;
+volatile static char pressed_key;
 
 char get_pressed_key() {
   char tmp_key = pressed_key;
