@@ -33,7 +33,7 @@ This is a learning project: I'm building it to understand how an operating syste
 ### Next
 - [ ] User mode (ring 3)
   - [x] TSS (GDT entry + ltr)
-  - [ ] User segments (DPL 3) in the GDT
+  - [x] User segments (DPL 3) in the GDT
   - [ ] Map user pages with the U/S bit
   - [ ] Jump to ring 3 via iret (test with a built-in function)
   - [ ] Syscalls (`int 0x80`, IDT entry with DPL 3)
