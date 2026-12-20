@@ -98,6 +98,26 @@ uint32_t virt_to_phys(uint32_t virt) {
   return phys + (virt & 0xFFF);
 }
 
+bool page_set_user(uint32_t virt) {
+  uint32_t pd_index = virt >> 22;
+  uint32_t pt_index = (virt >> 12) & 0x3FF;
+
+  uint32_t *pde = &page_directory[pd_index];
+  if (!(*pde & PAGE_PRESENT))
+    return false;
+
+  uint32_t *page_table = (uint32_t *)(*pde & ~0xFFFu);
+  uint32_t *pte = &page_table[pt_index];
+  if (!(*pte & PAGE_PRESENT))
+    return false;
+
+  *pde |= PAGE_USER;
+  *pte |= PAGE_USER;
+
+  __asm__ volatile("invlpg (%0)" : : "r"(virt) : "memory");
+  return true;
+}
+
 void paging_init(void) {
   page_table = (uint32_t *)alloc_frame();
   if (page_table == 0) {

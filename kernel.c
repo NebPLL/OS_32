@@ -1,3 +1,4 @@
+#include "kernel/vmm.h"
 #include <kernel/gdt.h>
 #include <kernel/heap.h>
 #include <kernel/idt.h>
@@ -30,6 +31,15 @@
 extern char kernel_start[];
 extern char kernel_end[];
 
+extern void enter_usermode(uint32_t entry_addr, uint32_t user_stack);
+
+void test_funktion() {
+
+  for (;;) {
+    printk("test");
+  }
+}
+
 void kernel_main(uint32_t magic, multiboot_info_t *mbi) {
   terminal_initialize();
 
@@ -49,8 +59,25 @@ void kernel_main(uint32_t magic, multiboot_info_t *mbi) {
   paging_init();
   heap_init();
 
+  uint32_t entry = (uint32_t)test_funktion;
+  uint32_t code_page = entry & ~0xFFFu;
+
+  if (!page_set_user(code_page)) {
+    for (;;)
+      __asm__ volatile("cli; hlt");
+  }
+  __asm__ volatile("invlpg (%0)" : : "r"(code_page) : "memory");
+
+  uint32_t stack_page =
+      (uint32_t)vmm_page(1, PAGE_PRESENT | PAGE_RW | PAGE_USER);
+  uint32_t user_stack = stack_page + 4096;
+
+  enter_usermode(entry, user_stack);
+
+  /*
   shell_exec();
 
   for (;;)
     __asm__ volatile("hlt");
+  */
 }

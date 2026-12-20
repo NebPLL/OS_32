@@ -24,4 +24,6 @@ uint32_t virt_to_phys(uint32_t virt);
 
 void page_fault_handler(struct registers *r);
 
+bool page_set_user(uint32_t virt);
+
 #endif

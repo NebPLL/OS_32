@@ -1,4 +1,5 @@
 #include "kernel/io.h"
+#include "kernel/printk.h"
 #include <kernel/timer.h>
 #include <stdint.h>
 
