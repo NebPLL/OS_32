@@ -36,7 +36,7 @@ This is a learning project: I'm building it to understand how an operating syste
   - [x] User segments (DPL 3) in the GDT
   - [x] Map user pages with the U/S bit
   - [x] Jump to ring 3 via iret (test with a built-in function)
-  - [ ] Syscalls (`int 0x80`, IDT entry with DPL 3)
+  - [x] Syscalls (`int 0x80`, IDT entry with DPL 3)
   - [ ] Per-process address spaces
   - [ ] Separate kernel stack per process (tss_set_kernel_stack)
   - [ ] ELF loader
