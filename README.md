@@ -37,24 +37,6 @@ This is a learning project: I'm building it to understand how an operating syste
   - [x] Syscalls (`int 0x80`, IDT entry with DPL 3)
   - [ ] ELF loader
   - [ ] Shell and Pong as userspace programs
-- [ ] Filesystem
-  - [ ] VFS layer
-  - [ ] initrd (TAR) with `ls` and `cat`
-  - [ ] ATA driver
-  - [ ] FAT32 or ext2
-
-### Long-term
-- [ ] Custom bootloader (to replace GRUB)
-
-## Building and Running
-
-<!-- Add your build steps here, e.g.: -->
-<!--
-Requirements: i686-elf cross compiler, NASM, GRUB, QEMU
-
-make
-make run
--->
 
 ## Resources
 
