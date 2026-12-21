@@ -17,8 +17,6 @@ This is a learning project: I'm building it to understand how an operating syste
 
 ## Roadmap
 
-## Roadmap
-
 ### Done
 - [x] Physical memory manager (PMM)
 - [x] Virtual memory manager (VMM)
