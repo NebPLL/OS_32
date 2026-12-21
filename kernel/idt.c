@@ -1,8 +1,10 @@
 #include "kernel/paging.h"
+#include "kernel/syscalls.h"
 #include <kernel/idt.h>
 #include <kernel/panic.h>
 #include <kernel/pic.h>
 #include <kernel/printk.h>
+#include <stdint.h>
 
 struct idtr {
   uint16_t size;
@@ -17,7 +19,7 @@ struct idt_entry {
   uint16_t offset_high;
 } __attribute__((packed));
 
-extern uint32_t isr_table[48];
+extern uint32_t isr_table[49];
 
 static struct idt_entry idt[256];
 static struct idtr idtp;
@@ -55,24 +57,31 @@ static const char *exception_names[32] = {"Division By Zero",
                                           "Security",
                                           "Reserved"};
 
-void set_idt_entry(uint8_t Verktornumber, uint32_t Handleraddress) {
+void set_idt_entry(uint8_t Verktornumber, uint32_t Handleraddress,
+                   uint8_t attribute) {
   idt[Verktornumber] = (struct idt_entry){.offset_low = Handleraddress & 0xFFFF,
                                           .offset_high = Handleraddress >> 16,
                                           .selector = 0x08,
                                           .zero = 0,
-                                          .attribute = 0x8E};
+                                          .attribute = attribute};
 }
 
 void idt_init(void) {
   for (int i = 0; i < 48; i++)
-    set_idt_entry(i, isr_table[i]);
+    set_idt_entry(i, isr_table[i], 0x8E);
 
+  set_idt_entry(128, isr_table[48], 0xEE);
   idtp.size = sizeof(idt) - 1;
   idtp.offset = (uint32_t)&idt;
   __asm__ volatile("lidt %0" : : "m"(idtp));
 }
 
 void isr_handler(struct registers *r) {
+  if (r->int_no == 128) {
+    syscall_handler(r);
+    return;
+  }
+
   if (r->int_no < 32) {
     if (r->int_no == 14) {
       page_fault_handler(r);

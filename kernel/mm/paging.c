@@ -54,7 +54,8 @@ bool map_page(uint32_t virt, uint32_t phys, uint32_t flags) {
     __asm__ volatile("invlpg (%0)" : : "r"(page_table) : "memory");
 
     memset((void *)page_table, 0, 4096);
-  }
+  } else if (flags & PAGE_USER)
+    page_directory[pd_index] |= PAGE_USER;
 
   page_table[pt_index] = phys | flags | PAGE_PRESENT;
 
@@ -99,8 +100,9 @@ uint32_t virt_to_phys(uint32_t virt) {
 }
 
 bool page_set_user(uint32_t virt) {
-  uint32_t pd_index = virt >> 22;
-  uint32_t pt_index = (virt >> 12) & 0x3FF;
+  uint32_t page_number = virt / 4096;
+  uint32_t pd_index = page_number / 1024;
+  uint32_t pt_index = page_number % 1024;
 
   uint32_t *pde = &page_directory[pd_index];
   if (!(*pde & PAGE_PRESENT))
